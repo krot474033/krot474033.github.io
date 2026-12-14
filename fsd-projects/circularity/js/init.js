@@ -7,9 +7,8 @@ var init = function (window) {
         app = window.opspark.makeApp(),
         canvas = app.canvas, 
         view = app.view,
-        fps = draw.fps('#000');
-        
-    
+        fps = draw.fps('#000');      
+}
     window.opspark.makeGame = function() {
         
         window.opspark.game = {};
@@ -20,12 +19,12 @@ var init = function (window) {
         ///////////////////
         
         // TODO 1 : Declare and initialize our variables
-        var circle;
+        // var circle;
         var circles = [];
 
         // TODO 2 : Create a function that draws a circle 
            function drawCircle() {
-          circle = draw.randomCircleInArea(canvas, true, true, "#999", 2);
+          var circle = draw.randomCircleInArea(canvas, true, true, "#999", 2);
            physikz.addRandomVelocity(circle, canvas, 5, 5);
            view.addChild(circle);
            circles.push(circle);
@@ -33,16 +32,16 @@ var init = function (window) {
 
 
         // TODO 3 : Call the drawCircle() function
-        //    drawCircle();
-        //    drawCircle();
-        //    drawCircle();
-        //    drawCircle();
-        //    drawCircle();
+           drawCircle();
+           drawCircle();
+           drawCircle();
+           drawCircle();
+           drawCircle();
 
         // TODO 7 : Use a loop to create multiple circles
-          for (var i = 0; i <= 50; i++) {
-          drawCircle();
-          }
+        //   for (var i = 0; i < 50; i++) {
+        //   drawCircle();
+        //   }
 
         
 
@@ -73,12 +72,12 @@ var init = function (window) {
             // game.checkCirclePosition(circles[4]);
 
             // TODO 8 / TODO 9 : Iterate over the array
-             for (var i = 0; i < circles.length - 1; i++) {
-              physikz.updatePosition(circles[i]);
-              game.checkCirclePosition(circles[i]);
-             }
+            //  for (var i = 0; i < circles.length; i++) {
+            //   game.checkCirclePosition(circles[i]);
+            // physikz.updatePosition(circles[i]);
+            //  }
     
-        
+            
             
             
         // This Function should check the position of a circle that is passed to the 
@@ -125,5 +124,4 @@ if((typeof process !== 'undefined') &&
     (typeof process.versions.node !== 'undefined')) {
     // here, export any references you need for tests //
     module.exports = init;
-}
 }
